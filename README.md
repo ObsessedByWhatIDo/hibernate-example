@@ -1,20 +1,31 @@
 # HibernateExample
 
--Учебный проект курса Code Kitchen, вторая часть изучения Spring: работа с базой данных через Hibernate.
--Первая часть (Spring Core и Spring MVC) — [todo-list-web-application](https://github.com/ObsessedByWhatIDo/todo-list-web-application).
+Учебный проект курса Code Kitchen, вторая часть изучения Spring: работа с базой данных через Hibernate.
+Первая часть (Spring Core и Spring MVC): [todo-list-web-application](https://github.com/ObsessedByWhatIDo/todo-list-web-application).
 
 ## Стек
-Java, Maven, Hibernate ORM 7, PostgreSQL 18 в Docker
+
+- Java, Maven
+- Hibernate ORM 7
+- PostgreSQL 18 в Docker
 
 ## Как запустить
-1. Поднять базу:
+
+1. Поднять базу в Docker:
+
+   ```
    docker run --name postgres-db2 -p 127.0.0.1:5432:5432 -v postgres-db2:/var/lib/postgresql -e POSTGRES_USER=mortician -e POSTGRES_PASSWORD=4321 -e POSTGRES_DB=hibernate_db -d postgres:18
+   ```
+
 2. Запустить `Main`: в консоли должно появиться `Connected!`.
 
-## Заметки
+Настройки подключения лежат в `src/main/resources/hibernate.cfg.xml`. Пароль учебный, используется только локально.
+
+## Заметки по урокам
 
 ### Урок 12. Docker + PostgreSQL
+
 - Образ — шаблон, контейнер — его запущенный экземпляр. Контейнер использует ядро хост-ОС, поэтому легче ВМ. Без `-d` контейнер привязан к консоли.
-- Данные теряются при удалении контейнера, а не при stop/start. Чтобы сохранить их, нужен volume `-v имя:путь` (для Postgres 18 путь `/var/lib/postgresql`).
+- Данные теряются при удалении контейнера, а не при stop/start. Чтобы их сохранить, нужен volume `-v имя:путь` (для Postgres 18 путь `/var/lib/postgresql`).
 - Сервер PostgreSQL хранит базы. Клиенты (pgAdmin, IDEA, Hibernate) подключаются к серверу по `хост:порт`, логину и паролю и работают с одной базой.
 - Автоинкремент `id` — это sequence: `nextval` отдаёт значение и сдвигает счётчик (4 → два INSERT дают 4 и 5 → следующее 6).
