@@ -1,7 +1,7 @@
 # HibernateExample
 
-Учебный проект курса Code Kitchen, вторая часть изучения Spring: работа с базой данных через Hibernate.
-Первая часть (Spring Core и Spring MVC) — [todo-list-web-application](https://github.com/ObsessedByWhatIDo/todo-list-web-application).
+-Учебный проект курса Code Kitchen, вторая часть изучения Spring: работа с базой данных через Hibernate.
+-Первая часть (Spring Core и Spring MVC) — [todo-list-web-application](https://github.com/ObsessedByWhatIDo/todo-list-web-application).
 
 ## Стек
 Java, Maven, Hibernate ORM 7, PostgreSQL 18 в Docker
