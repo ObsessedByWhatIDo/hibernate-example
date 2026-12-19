@@ -29,3 +29,9 @@
 - Данные теряются при удалении контейнера, а не при stop/start. Чтобы их сохранить, нужен volume `-v имя:путь` (для Postgres 18 путь `/var/lib/postgresql`).
 - Сервер PostgreSQL хранит базы. Клиенты (pgAdmin, IDEA, Hibernate) подключаются к серверу по `хост:порт`, логину и паролю и работают с одной базой.
 - Автоинкремент `id` — это sequence: `nextval` отдаёт значение и сдвигает счётчик (4 → два INSERT дают 4 и 5 → следующее 6).
+
+### Урок 13. ORM, JPA, Hibernate
+- ORM — подход: строки таблиц ↔ объекты. JPA — спецификация (аннотации и интерфейс EntityManager без реализации), Hibernate — её реализация поверх JDBC.
+- Entity: @Entity, @Table, @Column, @Id, @GeneratedValue(IDENTITY) для PostgreSQL. Обязателен конструктор без параметров: Hibernate создаёт объект через него и заполняет поля рефлексией.
+- Spring-конфиг: DataSource (подключение) → LocalContainerEntityManagerFactoryBean (+ HibernateJpaVendorAdapter, пакет с entity) → EntityManager с CRUD-методами persist/find/merge/remove.
+- hbm2ddl.auto: create / create-drop / update — только для учёбы, могут сломать таблицы и данные.
