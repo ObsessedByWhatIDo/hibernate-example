@@ -35,3 +35,9 @@
 - Entity: @Entity, @Table, @Column, @Id, @GeneratedValue(IDENTITY) для PostgreSQL. Обязателен конструктор без параметров: Hibernate создаёт объект через него и заполняет поля рефлексией.
 - Spring-конфиг: DataSource (подключение) → LocalContainerEntityManagerFactoryBean (+ HibernateJpaVendorAdapter, пакет с entity) → EntityManager с CRUD-методами persist/find/merge/remove.
 - hbm2ddl.auto: create / create-drop / update — только для учёбы, могут сломать таблицы и данные.
+
+### Урок 14. EntityManager и HQL
+- EntityManagerFactory — фабрика (шаблон: DataSource, пакет entity, Hibernate), EntityManager — обёртка над одним соединением. После работы — close().
+- Шаблон: try { begin → действия → commit } catch { rollback } finally { close }. Без commit изменения не попадут в БД; после rollback в id остаются «дыры» — это нормально.
+- CRUD: persist (id проставляется в сам объект), find(Student.class, id), merge (обновление), remove (нужен объект, поэтому сначала find → лишний SELECT).
+- HQL работает с entity и полями, а не с таблицами и колонками: UPDATE Student SET middleName = ... (без FROM в Hibernate 6+). createQuery → executeUpdate для UPDATE/DELETE, getResultList для SELECT; select s from Student s вместо *.

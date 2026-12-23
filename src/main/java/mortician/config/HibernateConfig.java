@@ -27,9 +27,6 @@ public class HibernateConfig {
     @Value("${db.password}")
     private String dataBasePassword;
 
-    @Value("${hibernate.dialect}")
-    private String hibernateDialect;
-
     @Value("${hibernate.show_sql}")
     private String hibernateShowSql;
 

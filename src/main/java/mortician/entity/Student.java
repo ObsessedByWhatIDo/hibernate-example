@@ -10,7 +10,6 @@ public class Student {
     @Column(name = "id")
     private int id;
 
-
     @Column(name = "age", nullable = false)
     private int age;
 
