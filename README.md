@@ -41,3 +41,9 @@
 - Шаблон: try { begin → действия → commit } catch { rollback } finally { close }. Без commit изменения не попадут в БД; после rollback в id остаются «дыры» — это нормально.
 - CRUD: persist (id проставляется в сам объект), find(Student.class, id), merge (обновление), remove (нужен объект, поэтому сначала find → лишний SELECT).
 - HQL работает с entity и полями, а не с таблицами и колонками: UPDATE Student SET middleName = ... (без FROM в Hibernate 6+). createQuery → executeUpdate для UPDATE/DELETE, getResultList для SELECT; select s from Student s вместо *.
+
+### Урок 15. Связи, @OneToOne, @JoinColumn
+- Связи: OneToOne, OneToMany/ManyToOne (одна связь с двух сторон), ManyToMany (через промежуточную таблицу). FK всегда в зависимой (дочерней) таблице.
+- Однонаправленная связь — поле только у одной сущности; двунаправленная — у обеих: @JoinColumn(name = "student_id") у владельца (Address), mappedBy = "student" у второй стороны. В БД пишется только сторона владельца.
+- Удалить родителя, на которого ссылается FK, нельзя: сначала разорвать связь (setStudent(null)) или удалить дочернюю запись.
+- cascade ставим на главной сущности (Student), не на зависимой. PERSIST/MERGE — каскадное сохранение и обновление, REMOVE — каскадное удаление, ALL — всё. В toString не включать поля связи с обеих сторон.
