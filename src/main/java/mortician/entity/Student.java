@@ -23,7 +23,6 @@ public class Student {
     private String middleName;
 
     @OneToOne(mappedBy = "student", cascade = {
-            CascadeType.REMOVE,
             CascadeType.PERSIST,
             CascadeType.MERGE,
             CascadeType.REFRESH,
