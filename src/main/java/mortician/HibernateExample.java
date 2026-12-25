@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Query;
 import mortician.config.HibernateConfig;
+import mortician.entity.Address;
 import mortician.entity.Student;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
@@ -18,14 +19,13 @@ public class HibernateExample {
         try{
             entityManager.getTransaction().begin();
 
-            Query query = entityManager.createQuery("SELECT firstName, lastName FROM Student  WHERE age >= 19 AND age <= 22");
-            List<Object[]> studentList = query.getResultList();
-            for(Object[] studentsColumns : studentList){
-                String firstName = (String) studentsColumns[0];
-                String lastName = (String) studentsColumns[1];
-                System.out.println(firstName + " " + lastName);
-            }
-            System.out.println(studentList);
+//            Student student = entityManager.find(Student.class, 13);
+//            entityManager.remove(student);
+
+            Student student = new Student(21, "test", "test");
+            Address address = new Address("Test", 5, 9);
+            student.setAddress(address);
+            entityManager.persist(student);
 
             entityManager.getTransaction().commit();
         } catch (Exception exception) {
