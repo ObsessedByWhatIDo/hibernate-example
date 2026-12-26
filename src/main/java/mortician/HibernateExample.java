@@ -3,12 +3,8 @@ package mortician;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import mortician.config.HibernateConfig;
-import mortician.entity.FacultyType;
 import mortician.entity.Group;
-import mortician.entity.Student;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-import java.util.List;
 
 public class HibernateExample {
     public static void main(String[] args) {
