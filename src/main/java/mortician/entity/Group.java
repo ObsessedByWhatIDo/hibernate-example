@@ -16,6 +16,7 @@ public class Group {
     @Column(name = "group_number", nullable = false, length = 10)
     private String groupNumber;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "faculty_type", nullable = false)
     private FacultyType facultyType;
 
