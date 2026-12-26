@@ -2,9 +2,9 @@ package mortician;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Query;
 import mortician.config.HibernateConfig;
-import mortician.entity.Address;
+import mortician.entity.FacultyType;
+import mortician.entity.Group;
 import mortician.entity.Student;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
@@ -19,13 +19,19 @@ public class HibernateExample {
         try{
             entityManager.getTransaction().begin();
 
-//            Student student = entityManager.find(Student.class, 13);
-//            entityManager.remove(student);
+            Group group = entityManager.find(Group.class, 3);
+            entityManager.remove(group);
+//            Student student1 = new Student(19, "Poop", "Kal Jr.1", "Kalovich");
+//            Student student2 = new Student(20, "Poop", "Kal Jr.2", "Kalovich");
+//            Student student3 = new Student(21, "Poop", "Kal Jr.3", "Kalovich");
+//            Group group = new Group("4111", FacultyType.IT);
+//
+//            group.addStudentToGroup(student1);
+//            group.addStudentToGroup(student2);
+//            group.addStudentToGroup(student3);
+//
+//            entityManager.persist(group);
 
-            Student student = new Student(21, "test", "test");
-            Address address = new Address("Test", 5, 9);
-            student.setAddress(address);
-            entityManager.persist(student);
 
             entityManager.getTransaction().commit();
         } catch (Exception exception) {
