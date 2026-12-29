@@ -3,7 +3,11 @@ package mortician;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import mortician.config.HibernateConfig;
+import mortician.entity.*;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import java.util.Arrays;
+import java.util.List;
 
 public class HibernateExample {
     public static void main(String[] args) {
@@ -14,7 +18,8 @@ public class HibernateExample {
         try{
             entityManager.getTransaction().begin();
 
-
+            Student student = entityManager.find(Student.class, 29);
+            System.out.println(student);
 
             entityManager.getTransaction().commit();
         } catch (Exception exception) {

@@ -59,3 +59,9 @@
 - @JoinTable: name — имя этой таблицы, joinColumns — FK на свой класс, inverseJoinColumns — FK на класс из списка.
 - Двунаправленная связь: @JoinTable у одной стороны (владелец), mappedBy у второй. Если @JoinTable на обеих, в таблицу пишут обе стороны и возможны дубли.
 - При удалении студента удаляются его строки в students_sections, а секции остаются. Каскад REMOVE в ManyToMany обычно не ставят: он удалит секции, в которые ходят и другие.
+
+### Урок 18. Lazy и Eager
+- EAGER — связанные объекты загружаются сразу вместе с основным. LAZY — отдельным SELECT при первом обращении.
+- По умолчанию @OneToOne и @ManyToOne — EAGER, @OneToMany и @ManyToMany — LAZY. Меняется через fetch = FetchType.LAZY.
+- LAZY работает, пока открыт EntityManager. Обращение к незагруженным данным после close() даёт LazyInitializationException.
+- N+1: один запрос за списком и ещё по одному на каждый элемент. Решение — JOIN FETCH.
