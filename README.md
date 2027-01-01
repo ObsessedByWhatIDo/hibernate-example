@@ -17,9 +17,9 @@
    docker run --name postgres-db2 -p 127.0.0.1:5432:5432 -v postgres-db2:/var/lib/postgresql -e POSTGRES_USER=mortician -e POSTGRES_PASSWORD=4321 -e POSTGRES_DB=hibernate_db -d postgres:18
    ```
 
-2. Запустить `Main`: в консоли должно появиться `Connected!`.
+2. Запустить `HibernateExample`: в консоли появятся SQL-запросы Hibernate.
 
-Настройки подключения лежат в `src/main/resources/hibernate.cfg.xml`. Пароль учебный, используется только локально.
+Настройки подключения лежат в `src/main/resources/application.properties`. Пароль учебный, используется только локально.
 
 ## Заметки по урокам
 
